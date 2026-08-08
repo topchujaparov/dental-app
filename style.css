@@ -1,0 +1,301 @@
+/* Сброс базовых отступов */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f7f9;
+    color: #2c3e50;
+    padding-bottom: 90px; /* Запас снизу, чтобы плашка не перекрывала контент */
+}
+
+.header {
+    background: #ffffff;
+    padding: 20px 16px;
+    border-bottom: 1px solid #e1e8ed;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 20px;
+    color: #007aff;
+    margin-bottom: 4px;
+}
+
+.header p {
+    font-size: 13px;
+    color: #7f8c8d;
+}
+
+.services-container {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Карточка услуги */
+.service-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+/* Класс, который JS будет добавлять при выборе услуги */
+.service-card.selected {
+    border-color: #007aff;
+    background-color: #f0f7ff;
+}
+
+.service-info h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.service-info p {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-bottom: 6px;
+}
+
+.price {
+    font-weight: bold;
+    color: #007aff;
+    font-size: 14px;
+}
+
+/* Кнопка выбора */
+.select-btn {
+    background: #e9ecef;
+    color: #495057;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.service-card.selected .select-btn {
+    background: #007aff;
+    color: #ffffff;
+}
+
+/* Нижняя фиксированная плашка */
+.footer-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e1e8ed;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.total-info span {
+    font-size: 13px;
+    color: #7f8c8d;
+}
+
+.total-info strong {
+    display: block;
+    font-size: 20px;
+    color: #2c3e50;
+}
+
+.next-btn {
+    background: #007aff;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.next-btn:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+}
+
+/* Переключение экранов */
+.hidden {
+    display: none !important;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #007aff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.booking-container {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    margin-top: 8px;
+}
+
+.date-input, .text-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdfe6;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+    outline: none;
+}
+
+.date-input:focus, .text-input:focus {
+    border-color: #007aff;
+}
+
+/* Сетки времени */
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.time-chip {
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #dcdfe6;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.time-chip.selected {
+    background: #007aff;
+    color: #ffffff;
+    border-color: #007aff;
+}
+
+.submit-btn {
+    width: 100%;
+    background: #34c759; /* Зеленая кнопка подтверждения */
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.submit-btn:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+}
+
+/* Критически важный класс: прячет экран, пока он не нужен */
+.hidden {
+    display: none !important;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #007aff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.booking-container {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    margin-top: 8px;
+}
+
+.date-input, .text-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdfe6;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+    outline: none;
+}
+
+.date-input:focus, .text-input:focus {
+    border-color: #007aff;
+}
+
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.time-chip {
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #dcdfe6;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.time-chip.selected {
+    background: #007aff;
+    color: #ffffff;
+    border-color: #007aff;
+}
+
+.submit-btn {
+    width: 100%;
+    background: #34c759;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.submit-btn:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+}

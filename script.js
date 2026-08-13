@@ -86,25 +86,38 @@ function validateStep2() {
     }
 }
 
+
 // === ФИНАЛЬНАЯ ОТПРАВКА ===
 function submitBooking() {
-    const name = document.getElementById('patient-name').value.trim();
-    const phone = document.getElementById('patient-phone').value.trim();
+    const name = document.getElementById('patient-name').value;
+    const phone = document.getElementById('patient-phone').value;
     const totalSum = selectedServices.reduce((sum, item) => sum + item.price, 0);
 
-    const orderData = {
-        services: selectedServices,
-        totalPrice: totalSum,
-        date: selectedDate,
-        time: selectedTime,
-        patient: { name, phone }
-    };
-
-    console.log("ГОТОВЫЙ ЗАКАЗ ДЛЯ БЭКЕНДА:", orderData);
-
-    if (tg && tg.sendData) {
-        tg.sendData(JSON.stringify(orderData));
-    } else {
-        alert("Запись оформлена! Проверь консоль (F12).");
-    }
+    // Отправляем данные на наш бэкенд
+    fetch('https://dental-backend-wqm7.onrender.com/api/booking', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            name: name,
+            phone: phone,
+            service: selectedServices.map(s => s.name || s.title || 'Услуга').join(', ') || 'Консультация',
+            date: selectedDate,
+            time: selectedTime,
+            price: totalSum
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert('🚀 Заявка успешно отправлена в Telegram!');
+        } else {
+            alert('Ошибка при отправке заявки');
+        }
+    })
+    .catch(err => {
+        console.error('Ошибка:', err);
+        alert('Не удалось связаться с сервером');
+    });
 }

@@ -19,10 +19,10 @@ function toggleService(buttonElement) {
     const isSelected = card.classList.toggle('selected');
 
     if (isSelected) {
-        buttonElement.innerText = 'Отмена';
+        buttonElement.innerText = 'Cancel';
         selectedServices.push({ id: serviceId, title: serviceTitle, price: servicePrice });
     } else {
-        buttonElement.innerText = 'Выбрать';
+        buttonElement.innerText = 'Select';
         selectedServices = selectedServices.filter(item => item.id !== serviceId);
     }
 
@@ -99,10 +99,10 @@ function submitBooking() {
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({
+       body: JSON.stringify({
             name: name,
             phone: phone,
-            service: selectedServices.map(s => s.name || s.title || 'Услуга').join(', ') || 'Консультация',
+            service: selectedServices.map(s => s.name || s.title || 'Service').join(', ') || 'Consultation',
             date: selectedDate,
             time: selectedTime,
             price: totalSum
@@ -111,13 +111,13 @@ function submitBooking() {
     .then(res => res.json())
     .then(data => {
         if (data.success) {
-            alert('🚀 Заявка успешно отправлена в Telegram!');
+            alert('🚀 Your appointment request has been sent successfully!');
         } else {
-            alert('Ошибка при отправке заявки');
+            alert('Error sending appointment request');
         }
     })
     .catch(err => {
-        console.error('Ошибка:', err);
-        alert('Не удалось связаться с сервером');
+        console.error('Error:', err);
+        alert('Unable to connect to the server');
     });
 }

@@ -1,101 +1,101 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Viewport с запретом масштабирования — критично для мобильных Mini Apps -->
+    <!-- Viewport settings for mobile Mini Apps -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SmileCare Dental</title>
     
-    <!-- Подключаем SDK Телеграма -->
+    <!-- Telegram Web App SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- ШАГ 1: ВЫБОР УСЛУГ -->
+    <!-- STEP 1: SERVICE SELECTION -->
     <div id="step-1" class="step-screen">
         <header class="header">
             <h1>SmileCare Dental</h1>
-            <p>Выберите услуги для записи на прием</p>
+            <p>Select services to book an appointment</p>
         </header>
 
         <main class="services-container">
             <div class="service-card" data-id="1" data-price="25">
                 <div class="service-info">
-                    <h3>Консультация врача</h3>
-                    <p>Осмотр, снимки и план лечения</p>
+                    <h3>Dental Consultation</h3>
+                    <p>Check-up, X-rays & treatment plan</p>
                     <span class="price">$25</span>
                 </div>
-                <button class="select-btn" onclick="toggleService(this)">Выбрать</button>
+                <button class="select-btn" onclick="toggleService(this)">Select</button>
             </div>
 
             <div class="service-card" data-id="2" data-price="60">
                 <div class="service-info">
-                    <h3>Профессиональная чистка</h3>
-                    <p>Удаление налета и гигиена</p>
+                    <h3>Teeth Cleaning</h3>
+                    <p>Plaque removal & deep oral hygiene</p>
                     <span class="price">$60</span>
                 </div>
-                <button class="select-btn" onclick="toggleService(this)">Выбрать</button>
+                <button class="select-btn" onclick="toggleService(this)">Select</button>
             </div>
 
             <div class="service-card" data-id="3" data-price="80">
                 <div class="service-info">
-                    <h3>Лечение кариеса</h3>
-                    <p>Установка световой пломбы</p>
+                    <h3>Cavity Treatment</h3>
+                    <p>Composite dental filling</p>
                     <span class="price">$80</span>
                 </div>
-                <button class="select-btn" onclick="toggleService(this)">Выбрать</button>
+                <button class="select-btn" onclick="toggleService(this)">Select</button>
             </div>
 
             <div class="service-card" data-id="4" data-price="120">
                 <div class="service-info">
-                    <h3>Отбеливание Zoom 4</h3>
-                    <p>Безопасное отбеливание эмали</p>
+                    <h3>Zoom 4 Whitening</h3>
+                    <p>Safe & effective enamel whitening</p>
                     <span class="price">$120</span>
                 </div>
-                <button class="select-btn" onclick="toggleService(this)">Выбрать</button>
+                <button class="select-btn" onclick="toggleService(this)">Select</button>
             </div>
         </main>
 
         <footer class="footer-bar">
             <div class="total-info">
-                <span>Итого:</span>
+                <span>Total:</span>
                 <strong id="total-price">$0</strong>
             </div>
-            <button id="next-btn" class="next-btn" onclick="goToStep2()" disabled>Далее</button>
+            <button id="next-btn" class="next-btn" onclick="goToStep2()" disabled>Next</button>
         </footer>
     </div>
 
-    <!-- ШАГ 2: ДАТА, ВРЕМЯ И КОНТАКТЫ (Изначально скрыт) -->
+    <!-- STEP 2: DATE, TIME & CONTACTS -->
     <div id="step-2" class="step-screen hidden">
         <header class="header">
-            <button class="back-btn" onclick="goToStep1()">← Назад</button>
-            <h1>Запись на прием</h1>
-            <p>Выберите удобное время</p>
+            <button class="back-btn" onclick="goToStep1()">← Back</button>
+            <h1>Book Appointment</h1>
+            <p>Choose a convenient time slot</p>
         </header>
 
         <main class="booking-container">
-            <!-- Выбор даты -->
-            <label class="section-title">Дата визита</label>
+            <!-- Date Selection -->
+            <label class="section-title">Visit Date</label>
             <input type="date" id="appointment-date" class="date-input">
 
-            <!-- Выбор слота времени -->
-            <label class="section-title">Доступное время</label>
+            <!-- Time Slot Selection -->
+            <label class="section-title">Available Time</label>
             <div class="time-slots">
-                <button class="time-chip" onclick="selectTime(this)">10:00</button>
-                <button class="time-chip" onclick="selectTime(this)">12:30</button>
-                <button class="time-chip" onclick="selectTime(this)">15:00</button>
-                <button class="time-chip" onclick="selectTime(this)">17:30</button>
+                <button class="time-chip" onclick="selectTime(this)">10:00 AM</button>
+                <button class="time-chip" onclick="selectTime(this)">12:30 PM</button>
+                <button class="time-chip" onclick="selectTime(this)">03:00 PM</button>
+                <button class="time-chip" onclick="selectTime(this)">05:30 PM</button>
             </div>
 
-            <!-- Данные пациента -->
-            <label class="section-title">Данные пациента</label>
-            <input type="text" id="patient-name" class="text-input" placeholder="Ваше имя">
-            <input type="tel" id="patient-phone" class="text-input" placeholder="+7 (___) ___-__-__">
+            <!-- Patient Information -->
+            <label class="section-title">Patient Details</label>
+            <input type="text" id="patient-name" class="text-input" placeholder="Your Full Name">
+            <input type="tel" id="patient-phone" class="text-input" placeholder="+1 (555) 000-0000">
         </main>
 
         <footer class="footer-bar">
-            <button id="submit-btn" class="submit-btn" onclick="submitBooking()" disabled>Подтвердить запись</button>
+            <button id="submit-btn" class="submit-btn" onclick="submitBooking()" disabled>Confirm Booking</button>
         </footer>
     </div>
 
